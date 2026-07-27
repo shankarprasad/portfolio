@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shankar Prasad — Senior Project Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green:   #1B3A2D;
+    --green-mid: #2A5940;
+    --saffron: #F2A134;
+    --saffron-light: #FDE8C4;
+    --cream:   #F7F4EF;
+    --charcoal:#2C2C2C;
+    --muted:   #6B7280;
+    --white:   #FFFFFF;
+    --border:  #D9D4CA;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--green);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 2.5rem;
+    height: 56px;
+  }
+  nav .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    color: var(--saffron);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  nav .nav-links { display: flex; gap: 2rem; }
+  nav .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav .nav-links a:hover { color: var(--saffron); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--green);
+    padding: 140px 2.5rem 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -80px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(242,161,52,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--saffron);
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--saffron);
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.72);
+    max-width: 600px;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+  .hero-contact {
+    display: flex; flex-wrap: wrap; gap: 1.2rem;
+    align-items: center;
+  }
+  .hero-contact a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.88rem;
+    display: flex; align-items: center; gap: 0.4rem;
+    transition: color 0.2s;
+  }
+  .hero-contact a:hover { color: var(--saffron); }
+  .hero-contact .dot { color: rgba(255,255,255,0.25); }
+
+  /* ── IMPACT COUNTERS ── */
+  .counters {
+    background: var(--saffron);
+    padding: 3rem 2.5rem;
+  }
+  .counters-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .counters-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 2rem;
+    opacity: 0.7;
+  }
+  .counters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 2rem;
+  }
+  .counter-item {}
+  .counter-num {
+    font-family: 'Fraunces', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--green);
+    line-height: 1;
+    display: block;
+  }
+  .counter-desc {
+    font-size: 0.82rem;
+    color: var(--green);
+    font-weight: 500;
+    margin-top: 0.4rem;
+    opacity: 0.8;
+    line-height: 1.4;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 2.5rem; }
+  .section-inner { max-width: 900px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--saffron);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 600;
+    color: var(--green);
+    line-height: 1.25;
+    margin-bottom: 3rem;
+  }
+
+  /* ── VAANI CALLOUT ── */
+  .vaani-callout {
+    background: var(--green);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin-bottom: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .vaani-callout::after {
+    content: 'PROJECT VAANI';
+    position: absolute;
+    right: -10px; top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-size: 5rem;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    color: rgba(255,255,255,0.04);
+    letter-spacing: 0.1em;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .vaani-badge {
+    display: inline-block;
+    background: var(--saffron);
+    color: var(--green);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 99px;
+    margin-bottom: 1.2rem;
+  }
+  .vaani-callout h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.55rem;
+    color: var(--white);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+  .vaani-callout p {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.95rem;
+    line-height: 1.75;
+    max-width: 640px;
+    margin-bottom: 1.5rem;
+  }
+  .vaani-stats {
+    display: flex; flex-wrap: wrap; gap: 1.5rem;
+  }
+  .vaani-stat {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 0.9rem 1.3rem;
+  }
+  .vaani-stat .vs-num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    color: var(--saffron);
+    font-weight: 700;
+    display: block;
+  }
+  .vaani-stat .vs-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.55);
+    font-weight: 500;
+    margin-top: 0.15rem;
+    display: block;
+  }
+
+  /* ── PROJECT CARDS ── */
+  .project-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem 2.2rem;
+    margin-bottom: 1.5rem;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .project-card:hover {
+    box-shadow: 0 8px 32px rgba(27,58,45,0.10);
+    transform: translateY(-2px);
+  }
+  .project-card .card-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; flex-wrap: wrap; gap: 0.8rem;
+    margin-bottom: 0.8rem;
+  }
+  .project-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--green);
+    line-height: 1.3;
+  }
+  .card-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .tag-data { background: var(--saffron-light); color: #92580A; }
+  .tag-loc  { background: #E8F0EC; color: var(--green-mid); }
+  .tag-pm   { background: #EEF0FB; color: #3B4AC4; }
+
+  .project-card .card-meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 0.9rem;
+  }
+  .project-card p {
+    font-size: 0.93rem;
+    color: #4B5563;
+    line-height: 1.7;
+    margin-bottom: 1.1rem;
+  }
+  .card-metrics {
+    display: flex; flex-wrap: wrap; gap: 0.7rem;
+  }
+  .metric {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.8rem;
+    color: var(--green);
+    font-weight: 500;
+  }
+  .metric strong { font-weight: 700; }
+
+  /* ── SKILLS SECTION ── */
+  .skills-section { background: var(--white); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-block {
+    border-left: 3px solid var(--saffron);
+    padding-left: 1.2rem;
+  }
+  .skill-block h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 0.5rem;
+  }
+  .skill-block p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── WHY KARYA ── */
+  .why-karya {
+    background: var(--green);
+  }
+  .why-karya .section-title { color: var(--white); }
+  .why-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .why-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 1.6rem;
+  }
+  .why-card .why-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+  .why-card h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    color: var(--saffron);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .why-card p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.68);
+    line-height: 1.65;
+  }
+
+  /* ── TOOLS ── */
+  .tools-list {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    margin-top: 1rem;
+  }
+  .tool-chip {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.8rem;
+    color: var(--charcoal);
+    font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    padding: 2rem 2.5rem;
+    text-align: center;
+  }
+  footer p {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.4);
+  }
+  footer a {
+    color: var(--saffron);
+    text-decoration: none;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 48px; height: 3px;
+    background: var(--saffron);
+    border-radius: 2px;
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 640px) {
+    nav .nav-links { display: none; }
+    .hero { padding: 100px 1.5rem 60px; }
+    section { padding: 3.5rem 1.5rem; }
+    .counters { padding: 2.5rem 1.5rem; }
+    .why-body { grid-template-columns: 1fr; }
+    .vaani-callout::after { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .counter-num { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="logo">Shankar Prasad</span>
+  <div class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#why-karya">Why Karya</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Senior Project Manager · Bengaluru, India</p>
+    <h1>Delivering programs that<br/><em>matter at scale.</em></h1>
+    <p class="hero-sub">
+      19+ years leading complex, multi-stakeholder programs in AI data collection, 
+      localization, and multilingual operations. I've worked in the same ecosystem 
+      Karya is building — coordinating ground-level data programs across rural India 
+      for some of the same initiatives.
+    </p>
+    <div class="hero-contact">
+      <a href="mailto:prasad.mvs@gmail.com">✉ prasad.mvs@gmail.com</a>
+      <span class="dot">·</span>
+      <a href="tel:+918073420423">📞 +91 80734 20423</a>
+      <span class="dot">·</span>
+      <a href="https://tinyurl.com/y3ve2stv" target="_blank">🔗 LinkedIn</a>
+    </div>
+  </div>
+</div>
+
+<!-- IMPACT COUNTERS -->
+<div class="counters">
+  <div class="counters-inner">
+    <p class="counters-label">Programs delivered — some you may recognise</p>
+    <div class="counters-grid">
+      <div class="counter-item">
+        <span class="counter-num" data-target="20000">0</span>
+        <span class="counter-desc">Hours of speech data<br/>collected &amp; validated</span>
+      </div>
+      <div class="counter-item">
+        <span class="counter-num" data-target="50000">0</span>
+        <span class="counter-desc">Participants coordinated<br/>across rural India</span>
+      </div>
+      <div class="counter-item">
+        <span class="counter-num" data-target="120">0</span>
+        <span class="counter-desc">Districts covered<br/>in a single program</span>
+      </div>
+      <div class="counter-item">
+        <span class="counter-num" data-target="2500000">0</span>
+        <span class="counter-desc">Bilingual data records<br/>delivered in 2 months</span>
+      </div>
+      <div class="counter-item">
+        <span class="counter-num" data-target="12">0</span>
+        <span class="counter-desc">Indian languages<br/>covered simultaneously</span>
+      </div>
+      <div class="counter-item">
+        <span class="counter-num" data-target="19">0</span>
+        <span class="counter-desc">Years in PM, localization<br/>&amp; data operations</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <p class="section-eyebrow">Featured work</p>
+    <h2 class="section-title">Programs I've led<br/>end-to-end</h2>
+
+    <!-- Project Vaani -->
+    <div class="vaani-callout">
+      <span class="vaani-badge">⭐ Karya ecosystem</span>
+      <h3>Project Vaani — Google's large-scale Indian language speech program</h3>
+      <p>
+        Karya partnered with Google to deliver Project Vaani. I led this same program 
+        at Megdap as Senior PM — defining deliverables, managing cross-functional teams 
+        across field operations, QC, and technology, and driving execution from scoping 
+        through final delivery across 120+ districts in India.
+      </p>
+      <p>
+        This wasn't a supporting role. I owned the operational framework: vendor sourcing, 
+        SLA management, participant coordination, quality validation, budget tracking, 
+        and stakeholder reporting — with no margin for slippage on a program this visible.
+      </p>
+      <div class="vaani-stats">
+        <div class="vaani-stat">
+          <span class="vs-num">20,000+</span>
+          <span class="vs-label">Hours of speech data</span>
+        </div>
+        <div class="vaani-stat">
+          <span class="vs-num">50,000+</span>
+          <span class="vs-label">Participants</span>
+        </div>
+        <div class="vaani-stat">
+          <span class="vs-num">120</span>
+          <span class="vs-label">Districts covered</span>
+        </div>
+        <div class="vaani-stat">
+          <span class="vs-num">AI training</span>
+          <span class="vs-label">End use</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Parallel Data -->
+    <div class="project-card">
+      <div class="card-header">
+        <h3>Parallel Data Collection Program</h3>
+        <span class="card-tag tag-data">AI Data</span>
+      </div>
+      <p class="card-meta">Megdap · 2022–2023 · Remote-distributed across India</p>
+      <p>
+        Delivered 2.5 million validated bilingual sentence pairs across 12 Indian languages 
+        simultaneously — compressed into a 2-month window by running sourcing, translation, 
+        and validation in parallel rather than sequentially. Built the vendor network from 
+        scratch and designed the quality framework that maintained data integrity at this pace.
+      </p>
+      <div class="card-metrics">
+        <span class="metric"><strong>2.5M</strong> validated records</span>
+        <span class="metric"><strong>12</strong> Indian languages</span>
+        <span class="metric"><strong>2-month</strong> delivery window</span>
+        <span class="metric">Parallel multi-language execution</span>
+      </div>
+    </div>
+
+    <!-- Localization Operations -->
+    <div class="project-card">
+      <div class="card-header">
+        <h3>Multilingual Localization Operations</h3>
+        <span class="card-tag tag-loc">Localization</span>
+      </div>
+      <p class="card-meta">Langscape · 2015–2020 · Chennai, India</p>
+      <p>
+        Owned end-to-end localization and media content project management across 50+ languages 
+        over a 5-year period. Responsible for linguist recruitment, vendor rate negotiation, 
+        style guide development, client management, and cross-functional delivery coordination 
+        — managing multiple concurrent programs as the single PM accountable to clients.
+      </p>
+      <div class="card-metrics">
+        <span class="metric"><strong>50+</strong> languages</span>
+        <span class="metric"><strong>5-year</strong> client continuity</span>
+        <span class="metric">Style guide &amp; SOP authorship</span>
+        <span class="metric">End-to-end vendor ops</span>
+      </div>
+    </div>
+
+    <!-- Red Hat -->
+    <div class="project-card">
+      <div class="card-header">
+        <h3>Kannada Open-Source Localization Programme</h3>
+        <span class="card-tag tag-pm">Language Tech</span>
+      </div>
+      <p class="card-meta">Red Hat · 2006–2015 · Pune, India</p>
+      <p>
+        Coordinated Kannada localization across GNOME, KDE, Firefox, Fedora, LibreOffice, 
+        and Red Hat Enterprise Linux. Authored the FUEL Kannada Glossary and Lokalize Handbook 
+        — both adopted as community-standard references. Managed translation pipelines, 
+        contributor networks, and i18n/l10n QA cycles across major release schedules.
+      </p>
+      <div class="card-metrics">
+        <span class="metric">GNOME · KDE · RHEL · Firefox</span>
+        <span class="metric">FUEL Glossary author</span>
+        <span class="metric">9-year programme</span>
+        <span class="metric">Community-standard docs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Capabilities</p>
+    <h2 class="section-title">What I bring to<br/>a PM role at Karya</h2>
+    <div class="divider"></div>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <h4>End-to-end program ownership</h4>
+        <p>Scope definition, SLA design, resource allocation, budget tracking, risk management, and delivery accountability — from kickoff through retrospective.</p>
+      </div>
+      <div class="skill-block">
+        <h4>Cross-functional stakeholder management</h4>
+        <p>Proven at holding together technology, operations, quality, sales, finance, and client teams across concurrent programs — including regular reporting to leadership.</p>
+      </div>
+      <div class="skill-block">
+        <h4>Team &amp; vendor leadership</h4>
+        <p>Managed an internal team of 10+ across data collection, QC, and transcription, alongside large distributed vendor networks across multiple languages and regions.</p>
+      </div>
+      <div class="skill-block">
+        <h4>Process design &amp; retrospectives</h4>
+        <p>Built QA frameworks, SOPs, and escalation workflows from scratch. Conducted post-program retrospectives and turned learnings into documented process improvements.</p>
+      </div>
+      <div class="skill-block">
+        <h4>Multilingual &amp; AI data operations</h4>
+        <p>Deep practical knowledge of speech data collection, annotation pipelines, QC standards, bilingual dataset management, and localization workflows across Indian languages.</p>
+      </div>
+      <div class="skill-block">
+        <h4>Communication &amp; reporting</h4>
+        <p>Clear written and verbal communicator across client, leadership, and ground-level team contexts. Fluent in English, Kannada, and Hindi.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:3rem; margin-bottom:0.8rem; font-size:0.85rem; color:var(--muted); font-weight:500; letter-spacing:0.06em; text-transform:uppercase;">Tools &amp; platforms</p>
+    <div class="tools-list">
+      <span class="tool-chip">Trados</span>
+      <span class="tool-chip">MemoQ</span>
+      <span class="tool-chip">XTM</span>
+      <span class="tool-chip">Crowdin</span>
+      <span class="tool-chip">Transifex</span>
+      <span class="tool-chip">SmartCAT</span>
+      <span class="tool-chip">Lokalize</span>
+      <span class="tool-chip">Wordfast</span>
+      <span class="tool-chip">OmegaT</span>
+      <span class="tool-chip">Xbench</span>
+      <span class="tool-chip">Pootle</span>
+      <span class="tool-chip">MS Excel</span>
+      <span class="tool-chip">MS PowerPoint</span>
+      <span class="tool-chip">MS Word</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY KARYA -->
+<section id="why-karya" class="why-karya">
+  <div class="section-inner">
+    <p class="section-eyebrow">Why Karya</p>
+    <h2 class="section-title">Why I want to work here</h2>
+    <div class="why-body">
+      <div class="why-card">
+        <span class="why-icon">🌱</span>
+        <h4>The mission is real</h4>
+        <p>Karya's model — paying workers 20× minimum wage while delivering quality data for AI — is the kind of program I want to be building. Not many organisations have figured out how to make impact and operational excellence reinforce each other. Karya has.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">🔗</span>
+        <h4>I already know this ecosystem</h4>
+        <p>I led Project Vaani at Megdap — the same program Karya partnered with Google to deliver. I know the operational complexity, the quality bar, and the ground-level coordination this kind of work demands. I'm not starting from zero.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">📐</span>
+        <h4>This is the right scale for what I do best</h4>
+        <p>Karya's programs span technology, field operations, community engagement, and client delivery. That's exactly the kind of cross-functional, multi-team complexity where my PM experience — not just task management, but real ownership — adds the most.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">🇮🇳</span>
+        <h4>Deep India context</h4>
+        <p>19 years of working with Indian languages, rural participants, distributed vendor networks, and underserved community data — in Kannada, Hindi, and English. I understand the real texture of delivering programs in this environment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Shankar Prasad · Bengaluru, Karnataka · <a href="mailto:prasad.mvs@gmail.com">prasad.mvs@gmail.com</a> · <a href="tel:+918073420423">+91 80734 20423</a> · <a href="https://tinyurl.com/y3ve2stv" target="_blank">LinkedIn</a></p>
+  <p style="margin-top:0.5rem;">Built for the Senior Project Manager application at <a href="https://job-boards.greenhouse.io/karya/jobs/4412706008" target="_blank">Karya</a></p>
+</footer>
+
+<!-- COUNTER ANIMATION -->
+<script>
+  function formatNum(val, target) {
+    if (target >= 1000000) return (val / 1000000).toFixed(1).replace('.0','') + 'M+';
+    if (target >= 10000)   return val.toLocaleString('en-IN') + '+';
+    return val.toString() + (target > 10 ? '+' : '');
+  }
+
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target, 10);
+    const duration = 1800;
+    const start = performance.now();
+    function step(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(ease * target);
+      el.textContent = formatNum(current, target);
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = formatNum(target, target);
+    }
+    requestAnimationFrame(step);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !entry.target.dataset.animated) {
+        entry.target.dataset.animated = 'true';
+        animateCounter(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.counter-num[data-target]').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
